@@ -1,5 +1,10 @@
 import type { Config } from 'tailwindcss'
 
+// Theme-aware colors backed by the CSS variables in globals.css. color-mix
+// keeps opacity modifiers such as `bg-border/20` working.
+const themeColor = (name: string) =>
+  `color-mix(in srgb, var(--${name}) calc(<alpha-value> * 100%), transparent)`
+
 const config: Config = {
   darkMode: 'class',
   content: [
@@ -35,6 +40,16 @@ const config: Config = {
         dark: '#1a1a1a',
         'dark-secondary': '#2a2a2a',
         accent: '#e8553d',
+
+        // Design tokens (light/dark), e.g. bg-bg-surface, text-text-dim
+        bg: themeColor('bg'),
+        'bg-surface': themeColor('bg-surface'),
+        text: themeColor('text'),
+        'text-dim': themeColor('text-dim'),
+        'text-muted': themeColor('text-muted'),
+        border: themeColor('border'),
+        accent2: themeColor('accent2'),
+        accent3: themeColor('accent3'),
       },
       fontFamily: {
         display: ['"Playfair Display"', 'serif'],

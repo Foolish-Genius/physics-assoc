@@ -77,7 +77,7 @@ export default function About() {
       <section className="py-24 border-t" style={{ background: 'var(--bg-surface)', borderColor: 'var(--border)' }}>
         <div className="max-w-[1400px] mx-auto px-5 md:px-8">
           <div className="grid md:grid-cols-1 gap-16 items-center">
-            <div className="order-2 md:order-1 relative h-[400px] w-full"><Image src="/images/asso8.jpg" alt="Physics Association Team" fill className="object-cover grayscale-0 hover:grayscale transition-all duration-700" /></div>
+            <div className="order-2 md:order-1 relative aspect-[3/2] lg:aspect-[21/9] w-full"><Image src="/images/asso8.jpg" alt="Physics Association Team" fill sizes="(max-width: 1400px) 100vw, 1400px" className="object-cover grayscale-0 hover:grayscale transition-all duration-700" /></div>
             <div className="order-1 md:order-2 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-4 mb-8"><span className="text-2xl font-yanone uppercase tracking-[0.2em] text-accent">Our Mission</span><div className="flex-1 h-px bg-border max-w-xs" /></div>

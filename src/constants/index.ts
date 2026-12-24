@@ -9,7 +9,7 @@ export const socialLinks = [
   },
     {
     name: 'Instagram',
-    url: 'hhttps://www.instagram.com/physicsassociation_bitspilani/',
+    url: 'https://www.instagram.com/physicsassociation_bitspilani/',
     icon: FaInstagram,
   },
   // {

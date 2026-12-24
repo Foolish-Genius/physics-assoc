@@ -13,7 +13,7 @@ export default function BlogCard({ article }: BlogCardProps) {
   const formattedDate = new Date(article.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
   return (
-    <article className="group p-8 border bg-bg-surface transition-all duration-300 hover:border-accent flex flex-col md:flex-row gap-8" style={{ borderColor: 'var(--border)' }}>
+    <article className="group p-5 md:p-8 border bg-bg-surface transition-all duration-300 hover:border-accent flex flex-col md:flex-row gap-6 md:gap-8" style={{ borderColor: 'var(--border)' }}>
       {article.cover_image && (
         <Link href={`/blog/${article.slug}`} className="flex-shrink-0 relative overflow-hidden w-full md:w-64 h-48 md:h-auto">
           <Image src={article.cover_image} alt={article.title} fill unoptimized className="object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -26,7 +26,7 @@ export default function BlogCard({ article }: BlogCardProps) {
           <span className="text-xl text-text-muted font-yanone uppercase tracking-[0.1em]">{formattedDate}</span>
         </div>
         <Link href={`/blog/${article.slug}`}>
-          <h3 className="text-4xl text-text mb-4 font-display group-hover:text-accent transition-colors leading-tight">
+          <h3 className="text-3xl md:text-4xl text-text mb-4 font-display group-hover:text-accent transition-colors leading-tight">
             {article.title}
           </h3>
         </Link>

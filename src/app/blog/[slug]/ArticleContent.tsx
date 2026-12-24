@@ -40,20 +40,21 @@ export default function ArticleContent() {
             {article.tags.map((tag) => <span key={tag} className="text-lg font-yanone uppercase tracking-[0.1em] px-2 py-0 bg-border/20 text-text-muted border border-border">{tag}</span>)}
           </div>
         )}
-        <h1 className="text-4xl md:text-6xl text-text mb-8 font-display leading-[1.1]">{article.title}</h1>
-        <div className="flex justify-center items-center gap-4 text-xl uppercase tracking-[0.1em] font-yanone text-text-dim">
-          <p className="text-accent">{article.author}</p><div className="w-4 h-px bg-border" /><p>{formattedDate}</p>
+        <h1 className="text-4xl md:text-6xl text-text mb-8 font-display leading-[1.1] break-words">{article.title}</h1>
+        <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 text-xl uppercase tracking-[0.1em] font-yanone text-text-dim">
+          <p className="text-accent">{article.author}</p><div className="w-4 h-px bg-border" /><p className="whitespace-nowrap">{formattedDate}</p>
         </div>
       </header>
       {article.cover_image && (
-        <div className="max-w-[1200px] mx-auto px-5 md:px-8 mb-20 relative z-10">
-          <div className="relative aspect-[21/9] overflow-hidden border" style={{ borderColor: 'var(--border)' }}>
+        <div className="max-w-[1000px] mx-auto px-5 md:px-8 mb-10 md:mb-16 relative z-10">
+          <div className="relative aspect-video md:aspect-[21/9] overflow-hidden border" style={{ borderColor: 'var(--border)' }}>
             <Image src={article.cover_image} alt={article.title} fill unoptimized priority className="object-cover" />
           </div>
         </div>
       )}
       <div className="max-w-[1000px] mx-auto px-5 md:px-8 relative z-10">
-        <div className="p-8 md:p-12 border bg-bg-surface" style={{ borderColor: 'var(--border)' }}>
+        {/* Edge-to-edge on phones so the text gets the full width */}
+        <div className="-mx-5 px-5 py-8 border-y md:mx-0 md:p-12 md:border bg-bg-surface" style={{ borderColor: 'var(--border)' }}>
           <MarkdownRenderer content={article.content} />
         </div>
       </div>
