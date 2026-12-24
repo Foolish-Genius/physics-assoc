@@ -16,16 +16,16 @@ export default function PdfThumbnail({ url }: PdfThumbnailProps) {
 
   return (
     <div ref={ref} className="w-full">
-    <Document 
-      file={url} 
+    <Document
+      file={url}
       loading={<div className="h-48 flex items-center justify-center text-text-muted text-xs uppercase tracking-widest">Loading Cover...</div>}
     >
-       {width > 0 && <Page 
-         pageNumber={1} 
-         width={width || undefined} 
-         renderTextLayer={false} 
-         renderAnnotationLayer={false} 
-         className="shadow-2xl" 
+       {width > 0 && <Page
+         pageNumber={1}
+         width={width || undefined}
+         renderTextLayer={false}
+         renderAnnotationLayer={false}
+         className="shadow-2xl"
        />}
     </Document>
     </div>
