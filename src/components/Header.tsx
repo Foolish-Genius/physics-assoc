@@ -38,8 +38,8 @@ export default function Header() {
         <div className="flex items-center justify-between h-24">
 
           {/* Left: Logo */}
-          <Link href="/" className="flex items-center gap-3 group w-1/4">
-            <img src="https://res.cloudinary.com/daelpfpju/image/upload/v1787506045/physics-assoc_logo_lrnotx.jpg" alt="Club Logo" className="w-14 h-14 object-contain rounded-full" />
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0 xl:flex-1">
+            <img src="https://res.cloudinary.com/daelpfpju/image/upload/v1787506045/physics-assoc_logo_lrnotx.jpg" alt="Club Logo" className="w-12 h-12 sm:w-14 sm:h-14 object-contain rounded-full" />
             <div className="flex items-baseline gap-2">
               <span
                 className="text-3xl md:text-5xl tracking-wide transition-colors group-hover:text-accent font-yanone"
@@ -47,7 +47,7 @@ export default function Header() {
                 Physics
               </span>
               <span
-                className="text-[0.65rem] md:text-xs font-sans uppercase tracking-[0.2em] text-text-muted font-semibold"
+                className="max-[350px]:hidden text-[0.65rem] md:text-xs font-sans uppercase tracking-[0.12em] sm:tracking-[0.2em] text-text-muted font-semibold"
               >
                 Association
               </span>
@@ -55,7 +55,7 @@ export default function Header() {
           </Link>
 
           {/* Center: Desktop nav */}
-          <div className="hidden md:flex flex-1 justify-center items-center gap-6">
+          <div className="hidden xl:flex justify-center items-center gap-1 2xl:gap-6">
             {navigationLinks.map((link) => (
               <Link
                 key={link.label}
@@ -72,7 +72,7 @@ export default function Header() {
           </div>
 
           {/* Right: Social & Controls */}
-          <div className="hidden md:flex w-1/4 justify-end items-center gap-4">
+          <div className="hidden xl:flex flex-1 justify-end items-center gap-4">
             {socialLinks.map((social) => {
               const Icon = social.icon;
               return (
@@ -94,13 +94,13 @@ export default function Header() {
             <ThemeToggle />
           </div>
 
-          {/* Mobile controls */}
-          <div className="md:hidden flex items-center justify-end w-1/4 gap-4">
+          {/* Mobile / tablet controls */}
+          <div className="xl:hidden flex items-center justify-end gap-2">
             <ThemeToggle />
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="flex items-center justify-center text-text-dim hover:text-accent transition-colors"
+              className="w-11 h-11 -mr-2 flex items-center justify-center text-text-dim hover:text-accent transition-colors"
               style={{ fontSize: '1.5rem' }}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
@@ -114,7 +114,7 @@ export default function Header() {
       {/* Mobile menu */}
       {mobileOpen && (
         <div
-          className="md:hidden border-b"
+          className="xl:hidden border-b max-h-[calc(100dvh-6rem)] overflow-y-auto"
           style={{
             background: 'var(--bg-surface)',
             backdropFilter: 'blur(12px)',
@@ -126,7 +126,7 @@ export default function Header() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="py-3 text-sm font-semibold uppercase tracking-widest border-b border-border/50"
+                className="py-3 text-sm font-semibold uppercase tracking-widest border-b border-border"
                 style={{
                   color: isActive(link.href) ? 'var(--accent)' : 'var(--text)',
                 }}

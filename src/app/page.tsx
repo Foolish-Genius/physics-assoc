@@ -99,7 +99,7 @@ export default function Home() {
             </div>
 
             {/* Right: Image */}
-            <div className="relative w-full h-[600px]">
+            <div className="relative w-full h-[420px] md:h-[600px]">
               <Image
                 src="https://raw.githubusercontent.com/bitsphyassoc/bitsphyassoc.github.io/main/assets/images/feature-image.jpg"
                 alt="Einstein figure"
@@ -116,7 +116,7 @@ export default function Home() {
       <XkcdStrip
         comic={XKCD_COMICS.purity}
         maxWidth="max-w-2xl"
-        className="py-12"
+        className="py-12 px-5"
       />
 
       {/* ── Featured Articles ── */}
