@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo } from 'react';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -38,6 +38,14 @@ const katexOptions = {
   },
 };
 
+const markdownComponents: Components = {
+  // Wide tables scroll inside the article instead of stretching the page.
+  table: ({ node, ...props }) => (
+    <div className="overflow-x-auto mb-6"><table {...props} /></div>
+  ),
+  img: ({ node, alt, ...props }) => <img loading="lazy" alt={alt ?? ''} {...props} />,
+};
+
 // Articles saved before the editor converted on paste still hold raw LaTeX, so
 // render-time conversion runs through exactly the same converter the editor
 // uses rather than a second, weaker copy of the rules.
@@ -53,6 +61,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[[rehypeKatex, katexOptions]]}
+        components={markdownComponents}
       >
         {processedContent}
       </ReactMarkdown>

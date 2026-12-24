@@ -15,7 +15,7 @@
   --bg-surface: rgba(255, 255, 255, 0.85); /* White sections (Mission) */
   --text: #1a1a1a;
   --text-dim: #4a4a4a;
-  --text-muted: #7a7a7a;
+  --text-muted: #6b6b6b;
   
   --accent: #d84535; /* Coral from screenshot */
   --accent-hover: #b83325;
@@ -67,7 +67,7 @@ body {
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
@@ -101,6 +101,7 @@ body {
   display: inline-block;
   text-transform: uppercase;
   letter-spacing: 0.12em;
+  white-space: nowrap;
   border: 1px solid transparent;
   border-radius: 4px;
 }
@@ -190,19 +191,31 @@ body {
   line-height: 1.75;
   color: var(--text-dim);
   font-size: 1.1rem;
+  overflow-wrap: break-word; /* long URLs must not widen the page on phones */
 }
+
+/* Keep running text at a comfortable line length, while images, tables and
+   display equations can still use the full width of the article box. */
+.prose-physics > :where(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6):not(:has(img, .katex-display)) {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.prose-physics > :first-child { margin-top: 0; }
+.prose-physics > :last-child { margin-bottom: 0; }
 
 .prose-physics h1, .prose-physics h2, .prose-physics h3 {
   font-family: 'Playfair Display', serif;
   font-weight: 500;
   color: var(--text);
+  line-height: 1.25;
   margin-top: 2em;
   margin-bottom: 0.75em;
 }
 
-.prose-physics h1 { font-size: 2.5rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.5rem; }
-.prose-physics h2 { font-size: 2rem; }
-.prose-physics h3 { font-size: 1.5rem; }
+.prose-physics h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); border-bottom: 1px solid var(--rule); padding-bottom: 0.5rem; }
+.prose-physics h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
+.prose-physics h3 { font-size: clamp(1.25rem, 4.5vw, 1.5rem); }
 
 .prose-physics p { margin-bottom: 1.25em; }
 
@@ -229,6 +242,7 @@ body {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   padding: 1.5rem;
+  margin-bottom: 1.25em;
   overflow-x: auto;
   border-radius: 8px;
 }
@@ -242,17 +256,24 @@ body {
 .prose-physics blockquote {
   border-left: 3px solid var(--accent);
   padding: 0.5rem 1.5rem;
+  margin-bottom: 1.25em;
   background: var(--bg-surface);
   color: var(--text);
   border-radius: 0 8px 8px 0;
   font-style: italic;
 }
 
-.prose-physics ul, .prose-physics ol { color: var(--text-dim); padding-left: 1.5rem; }
+.prose-physics ul, .prose-physics ol { color: var(--text-dim); padding-left: 1.5rem; margin-bottom: 1.25em; }
+.prose-physics ul { list-style: disc; }
+.prose-physics ol { list-style: decimal; }
+.prose-physics li > ul, .prose-physics li > ol { margin-bottom: 0; }
+.prose-physics .contains-task-list { list-style: none; }
 .prose-physics li { margin-bottom: 0.5rem; }
 .prose-physics li::marker { color: var(--accent); }
 
 .prose-physics img {
+  display: block;
+  margin-inline: auto;
   border: 1px solid var(--border);
   border-radius: 4px;
 }
@@ -273,7 +294,9 @@ body {
   padding: 0.75rem;
 }
 
-.prose-physics .katex { color: var(--text); font-family: 'JetBrains Mono', monospace !important; }
+/* KaTeX lays glyphs out using its own font metrics, so don't override its
+   font-family here — it misaligns fractions, matrices and subscripts. */
+.prose-physics .katex { color: var(--text); overflow-wrap: normal; }
 .prose-physics .katex-display { overflow-x: auto; overflow-y: hidden; padding: 1rem 0; }
 
 /* ═══════════════════════════════════════════
