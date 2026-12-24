@@ -69,20 +69,20 @@ export default function NewsletterContent() {
                       <PdfThumbnail url={newsletter.file_url} />
                     </div>
                   </Link>
-                  <div className="p-8 flex flex-col flex-1">
-                    <div className="flex justify-between items-start mb-6">
+                  <div className="p-5 md:p-8 flex flex-col flex-1">
+                    <div className="flex flex-wrap justify-between items-baseline gap-x-4 mb-6">
                       <span className="text-xl font-yanone uppercase tracking-[0.1em] text-accent">{newsletter.issue || `Issue #${newsletters.length - i}`}</span>
                       <span className="text-lg text-text-muted font-yanone uppercase tracking-[0.1em]">
                         {new Date(newsletter.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
                       </span>
                     </div>
                     <Link href={`/newsletter/${newsletter.slug}`}>
-                      <h3 className="text-4xl text-text mb-4 hover:text-accent transition-colors font-display leading-tight">
+                      <h3 className="text-3xl md:text-4xl text-text mb-4 hover:text-accent transition-colors font-display leading-tight">
                         {newsletter.title}
                       </h3>
                     </Link>
                     <p className="text-[0.95rem] text-text-dim mb-10 line-clamp-2 leading-relaxed">{newsletter.description}</p>
-                    <div className="flex items-center justify-between mt-auto border-t pt-6" style={{ borderColor: 'var(--border)' }}>
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mt-auto border-t pt-6" style={{ borderColor: 'var(--border)' }}>
                       <Link href={`/newsletter/${newsletter.slug}`} className="text-xl font-yanone uppercase tracking-[0.1em] text-text hover:text-accent transition-colors">Read Now →</Link>
                       <a href={newsletter.file_url} download className="text-lg font-yanone tracking-[0.1em] text-text-muted hover:text-accent transition-colors uppercase">PDF ({formatBytes(newsletter.file_size_bytes)})</a>
                     </div>

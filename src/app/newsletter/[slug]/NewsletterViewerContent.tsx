@@ -43,7 +43,7 @@ export default function NewsletterViewerContent() {
           <h1 className="text-4xl md:text-6xl text-text mb-8 font-display leading-[1.1]">{newsletter.title}</h1>
           {newsletter.description && <p className="text-lg text-text-dim mt-4 max-w-2xl mx-auto leading-relaxed">{newsletter.description}</p>}
         </div>
-        <div className="max-w-[1200px] mx-auto border p-4 md:p-12 bg-bg-surface" style={{ borderColor: 'var(--border)' }}>
+        <div className="max-w-[1200px] mx-auto border p-3 md:p-8 lg:p-12 bg-bg-surface" style={{ borderColor: 'var(--border)' }}>
           <PdfViewer url={newsletter.file_url} />
         </div>
       </div>
